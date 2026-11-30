@@ -1,17 +1,16 @@
 
-## Include Changes in Next Release Here
+## [1.49.0-sv]
 
 ### Added
 
-- Added a Quality entry to the livestream player's more menu so viewers can pick a video rendition or go back to Auto. It shows for IVS and CDN livestreams while live, when the stream offers more than one rendition.
-- Added `FireworkPlayerQualityControlling` and `FireworkPlayerQuality`. Players that adopt the protocol (the IVS support package, starting with its next release) get the Quality menu; players that don't keep working without it.
-- Live shopping deals now update in real time when they are created, changed, or deleted during a stream.
 - Added `FireworkVideoSDK.openVideoPlayer(with:feedConfiguration:presentingViewController:isPictureInPictureEnabled:completion:)` and `FireworkVideoSDK.openVideoPlayer(source:playbackMode:feedConfiguration:isPictureInPictureEnabled:completion:)`. They open share links and content sources without a `VideoFeedViewController`, so they also work in SDK releases built without the video feed.
+- Social attributions now show the Pinterest icon for videos imported from Pinterest.
+- Added support for iPhone Duo.
 
 ### Changed
 
-- Live shopping discounts now appear and expire automatically according to their configured start and end times across live streams, product detail views, and GraphQL feeds.
 - Ads are always on and come only from FWAI interstitial and in-feed placements and from direct ads. Ad settings that use client side (CSAI) or server side (SSAI) insertion no longer show ads.
+- Social attributions on imported videos now follow the channel's Social Attribution and Navigation Enabled settings. The author label is hidden when social attribution is off, and it opens the original post only when navigation is enabled. Attributions from sources that have no icon in the SDK are no longer shown.
 
 ### Removed
 
@@ -22,6 +21,9 @@
 - A feed that waits for in-feed ads no longer waits for the whole ads fetch timeout when the ad request fails.
 - Feed impressions are now reported for a feed whose view is placed directly in a window.
 - The dynamic `FireworkVideo` framework no longer re-exports system classes such as `NSObject` and `AVPictureInPictureController`. Binaries linked against it bound those classes to `FireworkVideo` and crashed at launch with any `FireworkVideo` that doesn't re-export them.
+- Opening a share link with `VideoFeedViewController.openVideoPlayer(with:...)` or `FireworkVideoSDK.openVideoPlayer(with:...)` now calls the completion once the first page loads: with success when it loads, and with the server's error when the link resolves to no content. Previously the completion reported success as soon as the player was shown, and the player then closed itself without reporting a failure.
+- Long social attribution usernames in the short video player now end with an ellipsis instead of being cut off.
+- Short videos keep playing while the viewer types an answer to a question. Previously focusing the answer or email field paused the video, and on long videos the skip controls covered the question.
 
 ## [1.48.5]
 
