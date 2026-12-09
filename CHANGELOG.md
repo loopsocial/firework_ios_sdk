@@ -1,4 +1,10 @@
 
+## [1.49.1]
+
+### Fixed
+
+- `livestreamLayoutImprovementEnabled` on `VideoPlayerContentConfiguration` and `StoryBlockConfiguration` now turns on the improved layout in the V2 livestream player. In 1.49.0, setting it to `true` had no effect and the player kept the current layout.
+
 ## [1.49.0]
 
 ### Added
