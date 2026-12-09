@@ -1,14 +1,21 @@
 
-## [1.49.0-sv]
+## [1.49.0]
 
 ### Added
 
+- Added a Quality entry to the livestream player's more menu so viewers can pick a video rendition or go back to Auto. It shows for IVS and CDN livestreams while live, when the stream offers more than one rendition.
+- Added `FireworkPlayerQualityControlling` and `FireworkPlayerQuality`. Players that adopt the protocol (the IVS support package, starting with its next release) get the Quality menu; players that don't keep working without it.
+- Live shopping deals now update in real time when they are created, changed, or deleted during a stream.
+- Added `livestreamLayoutImprovementEnabled` to `VideoPlayerContentConfiguration` and `StoryBlockConfiguration`. When it is `true`, the V2 livestream player shows the improved layout: a compact pinned message card, overlays kept to the bottom of the picture, swipe right to clear the screen, slimmer replay controls with a speed menu, and a watch mode when the phone is rotated. It defaults to `false`, which keeps the current layout.
+- Added livestream offers to the V2 livestream player. An "Offers" button in the interaction row opens a sheet with the event's promotions, including codes viewers can copy, a countdown before an offer ends, and a "Learn more" link. Offers show only within their scheduled time, in live streams and in replays. Before a live stream starts, the button also shows on its trailer page when the V2 short video player is used.
+- The V2 livestream player now shows a countdown when a viewer sends chat messages faster than the chat rate limit allows, and holds sending until the viewer can post again. Previously these messages were dropped without any feedback.
 - Added `FireworkVideoSDK.openVideoPlayer(with:feedConfiguration:presentingViewController:isPictureInPictureEnabled:completion:)` and `FireworkVideoSDK.openVideoPlayer(source:playbackMode:feedConfiguration:isPictureInPictureEnabled:completion:)`. They open share links and content sources without a `VideoFeedViewController`, so they also work in SDK releases built without the video feed.
 - Social attributions now show the Pinterest icon for videos imported from Pinterest.
 - Added support for iPhone Duo.
 
 ### Changed
 
+- Live shopping discounts now appear and expire automatically according to their configured start and end times across live streams, product detail views, and GraphQL feeds.
 - Ads are always on and come only from FWAI interstitial and in-feed placements and from direct ads. Ad settings that use client side (CSAI) or server side (SSAI) insertion no longer show ads.
 - Social attributions on imported videos now follow the channel's Social Attribution and Navigation Enabled settings. The author label is hidden when social attribution is off, and it opens the original post only when navigation is enabled. Attributions from sources that have no icon in the SDK are no longer shown.
 
