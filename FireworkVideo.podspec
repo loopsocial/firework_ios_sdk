@@ -1,6 +1,6 @@
 Pod::Spec.new do |spec|
   spec.name                     = "FireworkVideo"
-  spec.version                  = "1.49.1"
+  spec.version                  = "1.49.2"
   spec.summary                  = "FireworkVideoSDK"
   spec.homepage                 = "https://github.com/loopsocial/firework_ios_sdk"
   spec.license                  = { :text => "Copyright 2021 Loop Now Technologies, Inc.", :type => "Copyright" }
@@ -20,7 +20,7 @@ Pod::Spec.new do |spec|
       :name => 'Check FireworkVideoIVSSupport version',
       :script => '
       LIBRARY_NAME="FireworkVideoIVSSupport"
-      BASE_VERSION="0.9.9"
+      BASE_VERSION="0.9.11"
 
       INFO_PLIST_PATH="${PODS_ROOT}/"$LIBRARY_NAME"/"$LIBRARY_NAME".xcframework/ios-arm64/"$LIBRARY_NAME".framework/Info.plist"
       if [ ! -e "$INFO_PLIST_PATH" ]; then
@@ -31,7 +31,8 @@ Pod::Spec.new do |spec|
       FRAMEWORK_VERSION=$(plutil -convert xml1 -o - "$INFO_PLIST_PATH" | grep -A 1 "<key>CFBundleShortVersionString</key>" | grep "<string>" | sed "s/.*<string>\(.*\)<\/string>.*/\1/")
       echo "Checking $LIBRARY_NAME version: $FRAMEWORK_VERSION"
       if [[ -n "$FRAMEWORK_VERSION" ]]; then
-        if awk "BEGIN {exit !(ARGV[1] < ARGV[2])}" "$FRAMEWORK_VERSION" "$BASE_VERSION"; then
+        # Compare each dot-separated part as a number: as strings, 0.9.11 sorts before 0.9.9.
+        if [ "$FRAMEWORK_VERSION" != "$BASE_VERSION" ] && [ "$(printf "%s\n" "$FRAMEWORK_VERSION" "$BASE_VERSION" | sort -t . -k 1,1n -k 2,2n -k 3,3n | head -n 1)" = "$FRAMEWORK_VERSION" ]; then
           echo "Version $FRAMEWORK_VERSION of $LIBRARY_NAME is incompatible with the current version of FireworkVideo. Please use a version of $LIBRARY_NAME that is $BASE_VERSION or higher."
         exit 1
         else
@@ -58,7 +59,8 @@ Pod::Spec.new do |spec|
       FRAMEWORK_VERSION=$(plutil -convert xml1 -o - "$INFO_PLIST_PATH" | grep -A 1 "<key>CFBundleShortVersionString</key>" | grep "<string>" | sed "s/.*<string>\(.*\)<\/string>.*/\1/")
       echo "Checking $LIBRARY_NAME version: $FRAMEWORK_VERSION"
       if [[ -n "$FRAMEWORK_VERSION" ]]; then
-        if awk "BEGIN {exit !(ARGV[1] < ARGV[2])}" "$FRAMEWORK_VERSION" "$BASE_VERSION"; then
+        # Compare each dot-separated part as a number: as strings, 0.9.11 sorts before 0.9.9.
+        if [ "$FRAMEWORK_VERSION" != "$BASE_VERSION" ] && [ "$(printf "%s\n" "$FRAMEWORK_VERSION" "$BASE_VERSION" | sort -t . -k 1,1n -k 2,2n -k 3,3n | head -n 1)" = "$FRAMEWORK_VERSION" ]; then
           echo "Version $FRAMEWORK_VERSION of $LIBRARY_NAME is incompatible with the current version of FireworkVideo. Please use a version of $LIBRARY_NAME that is $BASE_VERSION or higher."
         exit 1
         else

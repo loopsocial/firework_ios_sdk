@@ -1,4 +1,11 @@
 
+## [1.49.2]
+
+### Fixed
+
+- In the V2 livestream player, giveaway cards no longer cover the chat input while the viewer types a message. Giveaway, trivia giveaway and comment giveaway cards, their draw results included, now move up above the chat input when the keyboard opens.
+- The giveaway and trivia giveaway email cards now move up as a whole when their keyboard opens, so the submit button and the terms below the email field stay visible.
+
 ## [1.49.1]
 
 ### Fixed
