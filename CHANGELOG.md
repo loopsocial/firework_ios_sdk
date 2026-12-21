@@ -1,4 +1,10 @@
 
+## [1.49.3]
+
+### Fixed
+
+- With `StoryBlockConfiguration.autopause.isEnabled` set to `true`, tapping a story block video that paused at its end now plays it again from the start. Previously it stayed on its last frame.
+
 ## [1.49.2]
 
 ### Fixed

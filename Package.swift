@@ -17,14 +17,14 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "FireworkVideo",
-            url: "https://github.com/loopsocial/firework_ios_sdk/releases/download/v1.49.2/"
-                + "FireworkVideo-v1.49.2.xcframework.zip",
-            checksum: "49e81a7343e7f0555746975231ba544f15ee58e5956bcbfb9a0f29ee22de5e3b"),
+            url: "https://github.com/loopsocial/firework_ios_sdk/releases/download/v1.49.3-sv/"
+                + "FireworkVideo-v1.49.3-sv.xcframework.zip",
+            checksum: "092163859855bfa6f5ae02782abfca51b230425d8c29f3e925972fdc8adc52d2"),
         .binaryTarget(
             name: "FireworkVideoStaticBinary",
-            url: "https://github.com/loopsocial/firework_ios_sdk/releases/download/v1.49.2/"
-                + "FireworkVideo-static-v1.49.2.xcframework.zip",
-            checksum: "d14e8e7c2dc77c1d13ba08dfbceaf40d8b802c2560174a3fbc9c848b8a7309cc"),
+            url: "https://github.com/loopsocial/firework_ios_sdk/releases/download/v1.49.3-sv/"
+                + "FireworkVideo-static-v1.49.3-sv.xcframework.zip",
+            checksum: "66f0cf5487dcadc752eac45334ba04a6d1914ff1b07239a0b689f900fd4c0266"),
         .target(
             name: "FireworkVideoStaticResources",
             dependencies: ["FireworkVideoStaticBinary"],
