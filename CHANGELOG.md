@@ -1,4 +1,12 @@
 
+## [1.49.4]
+
+### Fixed
+
+- Video components now load on devices whose clock is wrong. Previously, on a device running about a day ahead, the SDK requested access tokens over and over until the server rejected them with status code 429, and the components stayed blank. On a device running behind, they could stay blank after the app was launched again with an expired token.
+- Video components can now load again after the SDK failed to get an access token, for example while the device was offline. Refreshing the component or opening a new one requests a token again. Previously, components kept failing until the app was launched again.
+- When the server rejects an access token request with status code 429, the SDK now waits for about a minute before it tries once more. Components show their loading state during that time, so a failure is reported later than before.
+
 ## [1.49.3]
 
 ### Fixed
